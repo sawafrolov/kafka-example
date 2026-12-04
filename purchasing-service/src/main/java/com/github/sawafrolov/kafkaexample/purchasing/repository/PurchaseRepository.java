@@ -1,0 +1,11 @@
+package com.github.sawafrolov.kafkaexample.purchasing.repository;
+
+import com.github.sawafrolov.kafkaexample.purchasing.entity.Purchase;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.UUID;
+
+@Repository
+public interface PurchaseRepository extends CrudRepository<Purchase, UUID> {
+}

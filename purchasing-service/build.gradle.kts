@@ -1,0 +1,40 @@
+plugins {
+    id("java")
+    id("org.springframework.boot") version "4.1.1"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+val mapstructVersion = providers.gradleProperty("mapstructVersion").get()
+val lombokMapstructBindingVersion = providers.gradleProperty("lombokMapstructBindingVersion").get()
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // Spring Boot
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.springframework.boot:spring-boot-starter-kafka")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+
+    // MapStruct
+    implementation("org.mapstruct:mapstruct:$mapstructVersion")
+
+    // Lombok
+    compileOnly("org.projectlombok:lombok")
+
+    // Lombok + MapStruct
+    annotationProcessor("org.mapstruct:mapstruct-processor:$mapstructVersion")
+    annotationProcessor("org.projectlombok:lombok")
+    annotationProcessor("org.projectlombok:$lombokMapstructBindingVersion")
+
+    // Test
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
