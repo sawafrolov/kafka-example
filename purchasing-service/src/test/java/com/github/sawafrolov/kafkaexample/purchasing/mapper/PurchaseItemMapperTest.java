@@ -4,25 +4,29 @@ import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseIt
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
 import org.junit.jupiter.api.Test;
-import org.mapstruct.factory.Mappers;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.UUID;
 
+import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseItem;
+import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseItemCreateRequestDto;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class PurchaseItemMapperTest {
+@SpringBootTest
+public class PurchaseItemMapperTest {
 
-    private final PurchaseItemMapper mapper = Mappers.getMapper(PurchaseItemMapper.class);
+    @Autowired
+    private PurchaseItemMapper purchaseItemMapper;
 
     @Test
-    void shouldMapDtoToEntityAndCalculateTotalPrice() {
-        PurchaseItemCreateRequestDto dto = createDto(
+    public void shouldMapDtoToEntityWithDiscount() {
+        PurchaseItemCreateRequestDto dto = createPurchaseItemCreateRequestDto(
                 3, "100.00", "15.00"
         );
 
-        PurchaseItem result = mapper.mapToEntityList(dto);
+        PurchaseItem result = purchaseItemMapper.mapToEntityList(dto);
         assertEquals(dto.getProductId(), result.getProductId());
         assertEquals(dto.getQuantity(), result.getQuantity());
         assertEquals(dto.getPrice(), result.getPrice());
@@ -31,12 +35,12 @@ class PurchaseItemMapperTest {
     }
 
     @Test
-    void shouldCalculateTotalPriceWithoutDiscount() {
-        PurchaseItemCreateRequestDto dto = createDto(
+    public void shouldMapDtoToEntityWithoutDiscount() {
+        PurchaseItemCreateRequestDto dto = createPurchaseItemCreateRequestDto(
                 2, "50.00", "0.00"
         );
 
-        PurchaseItem result = mapper.mapToEntityList(dto);
+        PurchaseItem result = purchaseItemMapper.mapToEntityList(dto);
         assertEquals(dto.getProductId(), result.getProductId());
         assertEquals(dto.getQuantity(), result.getQuantity());
         assertEquals(dto.getPrice(), result.getPrice());
@@ -45,36 +49,36 @@ class PurchaseItemMapperTest {
     }
 
     @Test
-    void shouldMapListOfDtosToEntities() {
-        PurchaseItemCreateRequestDto firstDto = createDto(2, "100.00", "10.00");
-        PurchaseItemCreateRequestDto secondDto = createDto(3, "50.00", "5.00");
-        List<PurchaseItemCreateRequestDto> dtoList = List.of(firstDto, secondDto);
+    public void shouldMapDtoListToEntityList() {
+        PurchaseItemCreateRequestDto firstItemDto = createPurchaseItemCreateRequestDto(2, "100.00", "10.00");
+        PurchaseItemCreateRequestDto secondItemDto = createPurchaseItemCreateRequestDto(3, "50.00", "5.00");
+        List<PurchaseItemCreateRequestDto> itemDtoList = List.of(firstItemDto, secondItemDto);
 
-        List<PurchaseItem> result = mapper.mapToEntityList(dtoList);
+        List<PurchaseItem> result = purchaseItemMapper.mapToEntityList(itemDtoList);
         assertEquals(2, result.size());
 
-        PurchaseItem first = result.getFirst();
-        assertEquals(firstDto.getProductId(), first.getProductId());
-        assertEquals(firstDto.getQuantity(), first.getQuantity());
-        assertEquals(firstDto.getPrice(), first.getPrice());
-        assertEquals(firstDto.getDiscount(), first.getDiscount());
-        assertEquals(new BigDecimal("180.00"), first.getTotalPrice());
+        PurchaseItem firstItem = result.getFirst();
+        assertEquals(firstItemDto.getProductId(), firstItem.getProductId());
+        assertEquals(firstItemDto.getQuantity(), firstItem.getQuantity());
+        assertEquals(firstItemDto.getPrice(), firstItem.getPrice());
+        assertEquals(firstItemDto.getDiscount(), firstItem.getDiscount());
+        assertEquals(new BigDecimal("180.00"), firstItem.getTotalPrice());
 
-        PurchaseItem second = result.getLast();
-        assertEquals(secondDto.getProductId(), second.getProductId());
-        assertEquals(secondDto.getQuantity(), second.getQuantity());
-        assertEquals(secondDto.getPrice(), second.getPrice());
-        assertEquals(secondDto.getDiscount(), second.getDiscount());
-        assertEquals(new BigDecimal("135.00"), second.getTotalPrice());
+        PurchaseItem secondItem = result.getLast();
+        assertEquals(secondItemDto.getProductId(), secondItem.getProductId());
+        assertEquals(secondItemDto.getQuantity(), secondItem.getQuantity());
+        assertEquals(secondItemDto.getPrice(), secondItem.getPrice());
+        assertEquals(secondItemDto.getDiscount(), secondItem.getDiscount());
+        assertEquals(new BigDecimal("135.00"), secondItem.getTotalPrice());
     }
 
     @Test
-    void shouldMapEntityToResponseDto() {
-        PurchaseItem entity = createEntity(
+    public void shouldMapEntityToResponseDto() {
+        PurchaseItem entity = createPurchaseItem(
                 2, "100.00", "10.00", "180.00"
         );
 
-        PurchaseItemResponseDto result = mapper.mapToResponseDto(entity);
+        PurchaseItemResponseDto result = purchaseItemMapper.mapToResponseDto(entity);
         assertEquals(entity.getProductId(), result.getProductId());
         assertEquals(entity.getQuantity(), result.getQuantity());
         assertEquals(entity.getPrice(), result.getPrice());
@@ -83,55 +87,26 @@ class PurchaseItemMapperTest {
     }
 
     @Test
-    void shouldMapListOfEntitiesToResponseDtos() {
-        PurchaseItem firstEntity = createEntity(2, "100.00", "10.00", "180.00");
-        PurchaseItem secondEntity = createEntity(3, "50.00", "5.00", "135.00");
-        List<PurchaseItem> entityList = List.of(firstEntity, secondEntity);
+    public void shouldMapEntityListToResponseDtoList() {
+        PurchaseItem firstItem = createPurchaseItem(2, "100.00", "10.00", "180.00");
+        PurchaseItem secondItem = createPurchaseItem(3, "50.00", "5.00", "135.00");
+        List<PurchaseItem> itemList = List.of(firstItem, secondItem);
 
-        List<PurchaseItemResponseDto> result = mapper.mapToResponseDtoList(entityList);
+        List<PurchaseItemResponseDto> result = purchaseItemMapper.mapToResponseDtoList(itemList);
         assertEquals(2, result.size());
 
-        PurchaseItemResponseDto first = result.getFirst();
-        assertEquals(firstEntity.getProductId(), first.getProductId());
-        assertEquals(firstEntity.getQuantity(), first.getQuantity());
-        assertEquals(firstEntity.getPrice(), first.getPrice());
-        assertEquals(firstEntity.getDiscount(), first.getDiscount());
-        assertEquals(firstEntity.getTotalPrice(), first.getTotalPrice());
+        PurchaseItemResponseDto firstDto = result.getFirst();
+        assertEquals(firstItem.getProductId(), firstDto.getProductId());
+        assertEquals(firstItem.getQuantity(), firstDto.getQuantity());
+        assertEquals(firstItem.getPrice(), firstDto.getPrice());
+        assertEquals(firstItem.getDiscount(), firstDto.getDiscount());
+        assertEquals(firstItem.getTotalPrice(), firstDto.getTotalPrice());
 
-        PurchaseItemResponseDto second = result.getLast();
-        assertEquals(secondEntity.getProductId(), second.getProductId());
-        assertEquals(secondEntity.getQuantity(), second.getQuantity());
-        assertEquals(secondEntity.getPrice(), second.getPrice());
-        assertEquals(secondEntity.getDiscount(), second.getDiscount());
-        assertEquals(secondEntity.getTotalPrice(), second.getTotalPrice());
-    }
-
-    private PurchaseItemCreateRequestDto createDto(
-            int quantity,
-            String price,
-            String discount
-    ) {
-        return PurchaseItemCreateRequestDto
-                .builder()
-                .productId(UUID.randomUUID())
-                .quantity(quantity)
-                .price(new BigDecimal(price))
-                .discount(new BigDecimal(discount))
-                .build();
-    }
-
-    private PurchaseItem createEntity(
-            int quantity,
-            String price,
-            String discount,
-            String totalPrice
-    ) {
-        PurchaseItem entity = new PurchaseItem();
-        entity.setProductId(UUID.randomUUID());
-        entity.setQuantity(quantity);
-        entity.setPrice(new BigDecimal(price));
-        entity.setDiscount(new BigDecimal(discount));
-        entity.setTotalPrice(new BigDecimal(totalPrice));
-        return entity;
+        PurchaseItemResponseDto secondDto = result.getLast();
+        assertEquals(secondItem.getProductId(), secondDto.getProductId());
+        assertEquals(secondItem.getQuantity(), secondDto.getQuantity());
+        assertEquals(secondItem.getPrice(), secondDto.getPrice());
+        assertEquals(secondItem.getDiscount(), secondDto.getDiscount());
+        assertEquals(secondItem.getTotalPrice(), secondDto.getTotalPrice());
     }
 }
