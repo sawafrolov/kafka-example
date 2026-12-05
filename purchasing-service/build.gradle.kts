@@ -20,6 +20,9 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-kafka")
     implementation("org.springframework.boot:spring-boot-starter-validation")
 
+    // PostgreSQL
+    runtimeOnly("org.postgresql:postgresql")
+
     // MapStruct
     implementation("org.mapstruct:mapstruct:$mapstructVersion")
 

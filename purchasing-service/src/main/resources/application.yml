@@ -1,6 +1,11 @@
 spring:
   application:
     name: purchasing-service
+  datasource:
+    url: jdbc:postgresql://localhost:15432/purchasing
+    driver-class-name: org.postgresql.Driver
+    username: pgadmin
+    password: pgadmin
 
 server:
   port: 8080

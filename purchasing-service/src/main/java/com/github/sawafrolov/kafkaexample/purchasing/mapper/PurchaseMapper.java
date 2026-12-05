@@ -43,7 +43,7 @@ public interface PurchaseMapper {
         return purchase
                 .getCart()
                 .stream()
-                .map(PurchaseItem::getPrice)
+                .map(this::calculateCartItemPrice)
                 .reduce(BigDecimal::add)
                 .orElseThrow();
     }
@@ -52,8 +52,20 @@ public interface PurchaseMapper {
         return purchase
                 .getCart()
                 .stream()
-                .map(PurchaseItem::getDiscount)
+                .map(this::calculateCartItemDiscount)
                 .reduce(BigDecimal::add)
                 .orElseThrow();
+    }
+
+    private BigDecimal calculateCartItemPrice(PurchaseItem purchaseItem) {
+        BigDecimal price = purchaseItem.getPrice();
+        BigDecimal quantity = new BigDecimal(purchaseItem.getQuantity());
+        return price.multiply(quantity);
+    }
+
+    private BigDecimal calculateCartItemDiscount(PurchaseItem purchaseItem) {
+        BigDecimal discount = purchaseItem.getDiscount();
+        BigDecimal quantity = new BigDecimal(purchaseItem.getQuantity());
+        return discount.multiply(quantity);
     }
 }
