@@ -24,6 +24,9 @@ dependencies {
     // PostgreSQL
     runtimeOnly("org.postgresql:postgresql")
 
+    // Liquibase
+    implementation("org.liquibase:liquibase-core")
+
     // MapStruct
     implementation("org.mapstruct:mapstruct:$mapstructVersion")
 
