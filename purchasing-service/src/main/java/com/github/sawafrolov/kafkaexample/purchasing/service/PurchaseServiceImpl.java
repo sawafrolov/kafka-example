@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -26,6 +27,16 @@ public class PurchaseServiceImpl implements PurchaseService {
         Purchase purchase = purchaseMapper.mapToEntity(orderCreateDto);
         Purchase result = purchaseRepository.save(purchase);
         return purchaseMapper.mapToResponseDto(result);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PurchaseResponseDto> findAllByCustomerId(UUID customerId) {
+        return purchaseRepository
+                .findAllByCustomerId(customerId)
+                .stream()
+                .map(purchaseMapper::mapToResponseDto)
+                .toList();
     }
 
     @Override
