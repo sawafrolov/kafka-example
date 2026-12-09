@@ -13,6 +13,7 @@ import java.util.List;
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseItem;
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseItemCreateRequestDto;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 @SpringBootTest
 public class PurchaseItemMapperTest {
@@ -21,12 +22,17 @@ public class PurchaseItemMapperTest {
     private PurchaseItemMapper purchaseItemMapper;
 
     @Test
-    public void shouldMapDtoToEntityWithDiscount() {
+    public void shouldMapNullRequestDtoToNull() {
+        assertNull(purchaseItemMapper.mapToEntity(null));
+    }
+
+    @Test
+    public void shouldMapRequestDtoToEntityWithDiscount() {
         PurchaseItemCreateRequestDto dto = createPurchaseItemCreateRequestDto(
                 3, "100.00", "15.00"
         );
 
-        PurchaseItem result = purchaseItemMapper.mapToEntityList(dto);
+        PurchaseItem result = purchaseItemMapper.mapToEntity(dto);
         assertEquals(dto.getProductId(), result.getProductId());
         assertEquals(dto.getQuantity(), result.getQuantity());
         assertEquals(dto.getPrice(), result.getPrice());
@@ -35,12 +41,12 @@ public class PurchaseItemMapperTest {
     }
 
     @Test
-    public void shouldMapDtoToEntityWithoutDiscount() {
+    public void shouldMapRequestDtoToEntityWithoutDiscount() {
         PurchaseItemCreateRequestDto dto = createPurchaseItemCreateRequestDto(
                 2, "50.00", "0.00"
         );
 
-        PurchaseItem result = purchaseItemMapper.mapToEntityList(dto);
+        PurchaseItem result = purchaseItemMapper.mapToEntity(dto);
         assertEquals(dto.getProductId(), result.getProductId());
         assertEquals(dto.getQuantity(), result.getQuantity());
         assertEquals(dto.getPrice(), result.getPrice());
@@ -49,7 +55,17 @@ public class PurchaseItemMapperTest {
     }
 
     @Test
-    public void shouldMapDtoListToEntityList() {
+    public void shouldMapNullRequestDtoListToNull() {
+        assertNull(purchaseItemMapper.mapToEntityList(null));
+    }
+
+    @Test
+    public void shouldMapEmptyRequestDtoListToEmptyList() {
+        assertEquals(0, purchaseItemMapper.mapToEntityList(List.of()).size());
+    }
+
+    @Test
+    public void shouldMapRequestDtoListToEntityList() {
         PurchaseItemCreateRequestDto firstItemDto = createPurchaseItemCreateRequestDto(2, "100.00", "10.00");
         PurchaseItemCreateRequestDto secondItemDto = createPurchaseItemCreateRequestDto(3, "50.00", "5.00");
         List<PurchaseItemCreateRequestDto> itemDtoList = List.of(firstItemDto, secondItemDto);
@@ -73,17 +89,46 @@ public class PurchaseItemMapperTest {
     }
 
     @Test
-    public void shouldMapEntityToResponseDto() {
-        PurchaseItem entity = createPurchaseItem(
+    public void shouldMapNullEntityToNull() {
+        assertNull(purchaseItemMapper.mapToResponseDto(null));
+    }
+
+    @Test
+    public void shouldMapEntityToResponseDtoWithDiscount() {
+        PurchaseItem item = createPurchaseItem(
                 2, "100.00", "10.00", "180.00"
         );
 
-        PurchaseItemResponseDto result = purchaseItemMapper.mapToResponseDto(entity);
-        assertEquals(entity.getProductId(), result.getProductId());
-        assertEquals(entity.getQuantity(), result.getQuantity());
-        assertEquals(entity.getPrice(), result.getPrice());
-        assertEquals(entity.getDiscount(), result.getDiscount());
-        assertEquals(entity.getTotalPrice(), result.getTotalPrice());
+        PurchaseItemResponseDto result = purchaseItemMapper.mapToResponseDto(item);
+        assertEquals(item.getProductId(), result.getProductId());
+        assertEquals(item.getQuantity(), result.getQuantity());
+        assertEquals(item.getPrice(), result.getPrice());
+        assertEquals(item.getDiscount(), result.getDiscount());
+        assertEquals(item.getTotalPrice(), result.getTotalPrice());
+    }
+
+    @Test
+    public void shouldMapEntityToResponseDtoWithoutDiscount() {
+        PurchaseItem item = createPurchaseItem(
+                2, "100.00", "0.00", "200.00"
+        );
+
+        PurchaseItemResponseDto result = purchaseItemMapper.mapToResponseDto(item);
+        assertEquals(item.getProductId(), result.getProductId());
+        assertEquals(item.getQuantity(), result.getQuantity());
+        assertEquals(item.getPrice(), result.getPrice());
+        assertEquals(item.getDiscount(), result.getDiscount());
+        assertEquals(item.getTotalPrice(), result.getTotalPrice());
+    }
+
+    @Test
+    public void shouldMapNullEntityListToNull() {
+        assertNull(purchaseItemMapper.mapToResponseDtoList(null));
+    }
+
+    @Test
+    public void shouldMapEmptyEntityListToEmptyList() {
+        assertEquals(0, purchaseItemMapper.mapToResponseDtoList(List.of()).size());
     }
 
     @Test
