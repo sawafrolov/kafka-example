@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-5.0.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="1796766294780-1" author="sawafrolov">
+        <createTable tableName="purchase_items">
+            <column name="purchase_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_purchase_items"/>
+            </column>
+            <column name="product_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_purchase_items"/>
+            </column>
+            <column name="quantity" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="discount" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_price" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="1796766294780-2" author="sawafrolov">
+        <createTable tableName="purchases">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_purchases"/>
+            </column>
+            <column name="customer_id" type="UUID"/>
+            <column name="shop_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_time" type="DATETIME(6)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cart_price" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cart_discount" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="discount" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_discount" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_price" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="1796766294780-3" author="sawafrolov">
+        <addForeignKeyConstraint baseColumnNames="purchase_id" baseTableName="purchase_items"
+                                 constraintName="FK_PURCHASE_ITEMS_ON_PURCHASE" referencedColumnNames="id"
+                                 referencedTableName="purchases"/>
+    </changeSet>
+
+</databaseChangeLog>
