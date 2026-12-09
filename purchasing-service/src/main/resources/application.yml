@@ -1,11 +1,35 @@
 spring:
   application:
     name: purchasing-service
+  jpa:
+    database: postgresql
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
   datasource:
     url: jdbc:postgresql://localhost:15432/purchasing
     driver-class-name: org.postgresql.Driver
     username: pgadmin
     password: pgadmin
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+  sql:
+    init:
+      encoding: UTF-8
 
 server:
   port: 8080
+
+logging:
+  level:
+    root: INFO
+    org:
+      hibernate:
+        sql: DEBUG
+        orm:
+          jdbc:
+            bind: TRACE
