@@ -36,7 +36,7 @@ public class PurchaseItem {
     private BigDecimal price;
 
     @Column(name = "discount", nullable = false)
-    private BigDecimal discount = BigDecimal.ZERO;
+    private BigDecimal discount;
 
     @Column(name = "total_price", nullable = false)
     private BigDecimal totalPrice;

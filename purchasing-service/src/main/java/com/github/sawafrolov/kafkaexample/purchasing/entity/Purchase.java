@@ -46,13 +46,13 @@ public class Purchase {
     private BigDecimal cartPrice;
 
     @Column(name = "cart_discount", nullable = false)
-    private BigDecimal cartDiscount = BigDecimal.ZERO;
+    private BigDecimal cartDiscount;
 
     @Column(name = "discount", nullable = false)
-    private BigDecimal discount = BigDecimal.ZERO;
+    private BigDecimal discount;
 
     @Column(name = "total_discount", nullable = false)
-    private BigDecimal totalDiscount = BigDecimal.ZERO;
+    private BigDecimal totalDiscount;
 
     @Column(name = "total_price", nullable = false)
     private BigDecimal totalPrice;

@@ -16,7 +16,7 @@ public interface PurchaseItemMapper {
 
     @Mapping(target = "purchase", ignore = true)
     @Mapping(target = "totalPrice", ignore = true)
-    PurchaseItem mapToEntityList(PurchaseItemCreateRequestDto dto);
+    PurchaseItem mapToEntity(PurchaseItemCreateRequestDto dto);
 
     List<PurchaseItem> mapToEntityList(List<PurchaseItemCreateRequestDto> dtoList);
 

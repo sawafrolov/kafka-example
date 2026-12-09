@@ -1,11 +1,9 @@
 package com.github.sawafrolov.kafkaexample.purchasing.dto.purchase;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemDto;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,7 +12,6 @@ import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -33,11 +30,8 @@ public abstract class PurchaseDto {
     @NotNull
     private LocalDateTime dateTime;
 
-    @Valid
-    @NotEmpty
-    private List<PurchaseItemDto> cart;
-
     @NotNull
     @PositiveOrZero
+    @Builder.Default
     private BigDecimal discount = BigDecimal.ZERO;
 }
