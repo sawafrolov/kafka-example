@@ -33,7 +33,7 @@ public class PurchaseServiceImpl implements PurchaseService {
     @Transactional(readOnly = true)
     public List<PurchaseResponseDto> findAllByCustomerId(UUID customerId) {
         return purchaseRepository
-                .findAllByCustomerId(customerId)
+                .findAllPurchasesByCustomerId(customerId)
                 .stream()
                 .map(purchaseMapper::mapToResponseDto)
                 .toList();

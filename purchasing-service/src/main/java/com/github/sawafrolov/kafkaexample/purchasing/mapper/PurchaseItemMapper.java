@@ -3,30 +3,61 @@ package com.github.sawafrolov.kafkaexample.purchasing.mapper;
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemCreateRequestDto;
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
+import com.github.sawafrolov.kafkaexample.purchasing.exceptions.NullMethodParameterException;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
-import org.springframework.validation.annotation.Validated;
+import org.mapstruct.Named;
+import org.springframework.util.CollectionUtils;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-@Validated
 @Mapper(componentModel = "spring")
 public interface PurchaseItemMapper {
 
     @Mapping(target = "purchase", ignore = true)
     @Mapping(target = "totalPrice", ignore = true)
-    PurchaseItem mapToEntity(@NotNull PurchaseItemCreateRequestDto dto);
+    PurchaseItem mapToEntityInternal(PurchaseItemCreateRequestDto dto);
 
-    List<PurchaseItem> mapToEntityList(@NotEmpty List<PurchaseItemCreateRequestDto> dtoList);
+    List<PurchaseItem> mapToEntityListInternal(List<PurchaseItemCreateRequestDto> dtoList);
 
-    PurchaseItemResponseDto mapToResponseDto(@NotNull PurchaseItem entity);
+    PurchaseItemResponseDto mapToResponseDtoInternal(PurchaseItem entity);
 
-    List<PurchaseItemResponseDto> mapToResponseDtoList(@NotEmpty List<PurchaseItem> entityList);
+    List<PurchaseItemResponseDto> mapToResponseDtoListInternal(List<PurchaseItem> entityList);
+
+    @Named("mapToEntity")
+    default PurchaseItem mapToEntity(PurchaseItemCreateRequestDto dto) {
+        if (dto == null) {
+            throw new NullMethodParameterException("PurchaseItemMapper", "mapToEntity", "dto");
+        }
+        return mapToEntityInternal(dto);
+    }
+
+    @Named("mapToEntityList")
+    default List<PurchaseItem> mapToEntityList(List<PurchaseItemCreateRequestDto> dtoList) {
+        if (CollectionUtils.isEmpty(dtoList)) {
+            throw new NullMethodParameterException("PurchaseItemMapper", "mapToEntityList", "dtoList");
+        }
+        return mapToEntityListInternal(dtoList);
+    }
+
+    @Named("mapToResponseDto")
+    default PurchaseItemResponseDto mapToResponseDto(PurchaseItem entity) {
+        if (entity == null) {
+            throw new NullMethodParameterException("PurchaseItemMapper", "mapToResponseDto", "entity");
+        }
+        return mapToResponseDtoInternal(entity);
+    }
+
+    @Named("mapToResponseDtoList")
+    default List<PurchaseItemResponseDto> mapToResponseDtoList(List<PurchaseItem> entityList) {
+        if (CollectionUtils.isEmpty(entityList)) {
+            throw new NullMethodParameterException("PurchaseItemMapper", "mapToResponseDtoList", "entityList");
+        }
+        return mapToResponseDtoListInternal(entityList);
+    }
 
     @AfterMapping
     default void calculateFields(@MappingTarget PurchaseItem purchaseItem) {

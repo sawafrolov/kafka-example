@@ -4,16 +4,14 @@ import com.github.sawafrolov.kafkaexample.purchasing.dto.purchase.PurchaseCreate
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchase.PurchaseResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.Purchase;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
-import jakarta.validation.constraints.NotNull;
+import com.github.sawafrolov.kafkaexample.purchasing.exceptions.NullMethodParameterException;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
-import org.springframework.validation.annotation.Validated;
 
 import java.math.BigDecimal;
 
-@Validated
 @Mapper(
         componentModel = "spring",
         uses = PurchaseItemMapper.class
@@ -24,9 +22,25 @@ public interface PurchaseMapper {
     @Mapping(target = "cartDiscount", ignore = true)
     @Mapping(target = "totalDiscount", ignore = true)
     @Mapping(target = "totalPrice", ignore = true)
-    Purchase mapToEntity(@NotNull PurchaseCreateRequestDto dto);
+    @Mapping(target = "cart", source = "cart", qualifiedByName = "mapToEntityList")
+    Purchase mapToEntityInternal(PurchaseCreateRequestDto dto);
 
-    PurchaseResponseDto mapToResponseDto(@NotNull Purchase entity);
+    @Mapping(target = "cart", source = "cart", qualifiedByName = "mapToResponseDtoList")
+    PurchaseResponseDto mapToResponseDtoInternal(Purchase entity);
+
+    default Purchase mapToEntity(PurchaseCreateRequestDto dto) {
+        if (dto == null) {
+            throw new NullMethodParameterException("PurchaseMapper", "mapToEntity", "dto");
+        }
+        return mapToEntityInternal(dto);
+    }
+
+    default PurchaseResponseDto mapToResponseDto(Purchase entity) {
+        if (entity == null) {
+            throw new NullMethodParameterException("PurchaseMapper", "mapToResponseDto", "entity");
+        }
+        return mapToResponseDtoInternal(entity);
+    }
 
     @AfterMapping
     default void calculateFields(@MappingTarget Purchase purchase) {
