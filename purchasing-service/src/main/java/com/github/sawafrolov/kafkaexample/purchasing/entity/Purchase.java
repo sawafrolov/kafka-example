@@ -7,7 +7,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
+import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -22,6 +25,7 @@ import java.util.UUID;
 @Setter
 @Entity
 @Table(name = "purchases")
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Purchase {
 
     @Id
@@ -56,4 +60,27 @@ public class Purchase {
 
     @Column(name = "total_price", nullable = false)
     private BigDecimal totalPrice;
+
+    @Builder
+    public Purchase(
+            UUID customerId,
+            UUID shopId,
+            LocalDateTime dateTime,
+            List<PurchaseItem> cart,
+            BigDecimal cartPrice,
+            BigDecimal cartDiscount,
+            BigDecimal discount,
+            BigDecimal totalDiscount,
+            BigDecimal totalPrice
+    ) {
+        this.customerId = customerId;
+        this.shopId = shopId;
+        this.dateTime = dateTime;
+        this.cart = List.copyOf(cart);
+        this.cartPrice = cartPrice;
+        this.cartDiscount = cartDiscount;
+        this.discount = discount;
+        this.totalDiscount = totalDiscount;
+        this.totalPrice = totalPrice;
+    }
 }

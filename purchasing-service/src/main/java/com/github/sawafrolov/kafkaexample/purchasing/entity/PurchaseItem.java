@@ -7,7 +7,10 @@ import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
@@ -18,6 +21,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "purchase_items")
 @IdClass(PurchaseItemPk.class)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PurchaseItem {
 
     @Id
@@ -40,4 +44,21 @@ public class PurchaseItem {
 
     @Column(name = "total_price", nullable = false)
     private BigDecimal totalPrice;
+
+    @Builder
+    public PurchaseItem(
+            Purchase purchase,
+            UUID productId,
+            Integer quantity,
+            BigDecimal price,
+            BigDecimal discount,
+            BigDecimal totalPrice
+    ) {
+        this.purchase = purchase;
+        this.productId = productId;
+        this.quantity = quantity;
+        this.price = price;
+        this.discount = discount;
+        this.totalPrice = totalPrice;
+    }
 }

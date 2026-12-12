@@ -4,27 +4,29 @@ import com.github.sawafrolov.kafkaexample.purchasing.dto.purchase.PurchaseCreate
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchase.PurchaseResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.Purchase;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
+import jakarta.validation.constraints.NotNull;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import org.springframework.validation.annotation.Validated;
 
 import java.math.BigDecimal;
 
+@Validated
 @Mapper(
         componentModel = "spring",
         uses = PurchaseItemMapper.class
 )
 public interface PurchaseMapper {
 
-    @Mapping(target = "id", ignore = true)
     @Mapping(target = "cartPrice", ignore = true)
     @Mapping(target = "cartDiscount", ignore = true)
     @Mapping(target = "totalDiscount", ignore = true)
     @Mapping(target = "totalPrice", ignore = true)
-    Purchase mapToEntity(PurchaseCreateRequestDto dto);
+    Purchase mapToEntity(@NotNull PurchaseCreateRequestDto dto);
 
-    PurchaseResponseDto mapToResponseDto(Purchase entity);
+    PurchaseResponseDto mapToResponseDto(@NotNull Purchase entity);
 
     @AfterMapping
     default void calculateFields(@MappingTarget Purchase purchase) {

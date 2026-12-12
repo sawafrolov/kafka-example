@@ -14,7 +14,7 @@ import java.util.UUID;
 @EqualsAndHashCode
 public class PurchaseItemPk implements Serializable {
 
-    private Purchase purchase;
+    private UUID purchase;
 
     private UUID productId;
 }
