@@ -6,13 +6,14 @@ import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseIt
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.Purchase;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
+import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.NoSuchElementException;
+import java.util.UUID;
 
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchase;
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseCreateRequestDto;
@@ -30,21 +31,24 @@ public class PurchaseMapperTest {
     private PurchaseMapper purchaseMapper;
 
     @Test
-    public void shouldMapNullRequestDtoToNull() {
-        assertNull(purchaseMapper.mapToEntity(null));
+    public void mapToEntity_shouldThrowsException_whenRequestDtoIsNull() {
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseMapper.mapToEntity(null)
+        );
     }
 
     @Test
-    public void shouldMapRequestDtoToEntityWithEmptyCart() {
+    public void mapToEntity_shouldThrowsException_whenRequestDtoCartIsEmpty() {
         PurchaseCreateRequestDto purchaseDto = createPurchaseCreateRequestDto(List.of(), "0.00", true);
         assertThrows(
-                NoSuchElementException.class,
+                ConstraintViolationException.class,
                 () -> purchaseMapper.mapToEntity(purchaseDto)
         );
     }
 
     @Test
-    public void shouldMapRequestDtoToEntityWithSingleItem() {
+    public void mapToEntity_shouldReturnCorrectPurchase_whenRequestDtoCartHasSingleItem() {
         PurchaseItemCreateRequestDto itemDto = createPurchaseItemCreateRequestDto(3, "100.00", "15.00");
         PurchaseCreateRequestDto purchaseDto = createPurchaseCreateRequestDto(List.of(itemDto), "20.00", true);
 
@@ -71,7 +75,7 @@ public class PurchaseMapperTest {
     }
 
     @Test
-    public void shouldMapRequestDtoToEntityWithMultipleItems() {
+    public void mapToEntity_shouldReturnCorrectPurchase_whenRequestDtoCartHasMultipleItems() {
         PurchaseItemCreateRequestDto firstItemDto = createPurchaseItemCreateRequestDto(2, "100.00", "10.00");
         PurchaseItemCreateRequestDto secondItemDto = createPurchaseItemCreateRequestDto(3, "50.00", "5.00");
         PurchaseCreateRequestDto purchaseDto = createPurchaseCreateRequestDto(List.of(firstItemDto, secondItemDto), "10.00", true);
@@ -106,7 +110,7 @@ public class PurchaseMapperTest {
     }
 
     @Test
-    public void shouldMapRequestDtoToEntityWithoutCustomerId() {
+    public void mapToEntity_shouldReturnCorrectPurchase_whenRequestDtoNotContainsCustomerId() {
         PurchaseItemCreateRequestDto firstItemDto = createPurchaseItemCreateRequestDto(2, "100.00", "10.00");
         PurchaseItemCreateRequestDto secondItemDto = createPurchaseItemCreateRequestDto(3, "50.00", "5.00");
         PurchaseCreateRequestDto dto = createPurchaseCreateRequestDto(List.of(firstItemDto, secondItemDto), "10.00", false);
@@ -140,7 +144,7 @@ public class PurchaseMapperTest {
     }
 
     @Test
-    public void shouldMapRequestDtoToEntityWithoutDiscounts() {
+    public void mapToEntity_shouldReturnCorrectPurchase_whenRequestDtoWithoutDiscounts() {
         PurchaseItemCreateRequestDto firstItemDto = createPurchaseItemCreateRequestDto(2, "100.00", "0.00");
         PurchaseItemCreateRequestDto secondItemDto = createPurchaseItemCreateRequestDto(3, "50.00", "0.00");
         PurchaseCreateRequestDto purchaseDto = createPurchaseCreateRequestDto(List.of(firstItemDto, secondItemDto), "0.00", true);
@@ -175,15 +179,33 @@ public class PurchaseMapperTest {
     }
 
     @Test
-    public void shouldMapNullEntityToNull() {
-        assertNull(purchaseMapper.mapToResponseDto(null));
+    public void mapToResponseDto_shouldThrowsException_whenPurchaseIsNull() {
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseMapper.mapToResponseDto(null)
+        );
     }
 
     @Test
-    public void shouldMapEntityToResponseDtoWithSingleItem() {
-        PurchaseItem item = createPurchaseItem(
-                2, "100.00", "10.00", "180.00"
+    public void mapToResponseDto_shouldThrowsException_whenPurchaseCartIsEmpty() {
+        Purchase purchase = createPurchase(
+                List.of(),
+                "0.00",
+                "0.00",
+                "0.00",
+                "0.00",
+                "0.00",
+                true);
+
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseMapper.mapToResponseDto(purchase)
         );
+    }
+
+    @Test
+    public void mapToResponseDto_shouldReturnCorrectResponseDto_whenPurchaseCartHasSingleItem() {
+        PurchaseItem item = createPurchaseItem(2, "100.00", "10.00", "180.00");
         Purchase purchase = createPurchase(
                 List.of(item),
                 "200.00",
@@ -193,6 +215,7 @@ public class PurchaseMapperTest {
                 "175.00",
                 true
         );
+        purchase.setId(UUID.randomUUID());
 
         PurchaseResponseDto result = purchaseMapper.mapToResponseDto(purchase);
         assertEquals(purchase.getId(), result.getId());
@@ -228,6 +251,7 @@ public class PurchaseMapperTest {
                 "305.00",
                 true
         );
+        purchase.setId(UUID.randomUUID());
 
         PurchaseResponseDto result = purchaseMapper.mapToResponseDto(purchase);
         assertEquals(purchase.getId(), result.getId());
@@ -258,7 +282,7 @@ public class PurchaseMapperTest {
     }
 
     @Test
-    public void shouldMapEntityToResponseDtoWithoutCustomerId() {
+    public void mapToResponseDto_shouldReturnCorrectResponseDto_whenPurchaseCartHasMultipleItemsWithoutCustomerId() {
         PurchaseItem firstItem = createPurchaseItem(2, "100.00", "10.00", "180.00");
         PurchaseItem secondItem = createPurchaseItem(3, "50.00", "5.00", "135.00");
         Purchase purchase = createPurchase(
@@ -270,6 +294,7 @@ public class PurchaseMapperTest {
                 "305.00",
                 false
         );
+        purchase.setId(UUID.randomUUID());
 
         PurchaseResponseDto result = purchaseMapper.mapToResponseDto(purchase);
         assertNull(purchase.getCustomerId());
@@ -300,7 +325,7 @@ public class PurchaseMapperTest {
     }
 
     @Test
-    public void shouldMapEntityToResponseDtoWithoutDiscounts() {
+    public void mapToResponseDto_shouldReturnCorrectResponseDto_whenPurchaseCartHasMultipleItemsWithoutDiscounts() {
         PurchaseItem firstItem = createPurchaseItem(2, "100.00", "0.00", "200.00");
         PurchaseItem secondItem = createPurchaseItem(3, "50.00", "0.00", "150.00");
         Purchase purchase = createPurchase(
@@ -312,6 +337,7 @@ public class PurchaseMapperTest {
                 "350.00",
                 true
         );
+        purchase.setId(UUID.randomUUID());
 
         PurchaseResponseDto result = purchaseMapper.mapToResponseDto(purchase);
         assertEquals(purchase.getId(), result.getId());

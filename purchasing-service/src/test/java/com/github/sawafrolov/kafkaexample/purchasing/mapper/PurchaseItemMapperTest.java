@@ -3,6 +3,7 @@ package com.github.sawafrolov.kafkaexample.purchasing.mapper;
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemCreateRequestDto;
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
+import jakarta.validation.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,7 +14,7 @@ import java.util.List;
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseItem;
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseItemCreateRequestDto;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 public class PurchaseItemMapperTest {
@@ -22,16 +23,16 @@ public class PurchaseItemMapperTest {
     private PurchaseItemMapper purchaseItemMapper;
 
     @Test
-    public void shouldMapNullRequestDtoToNull() {
-        assertNull(purchaseItemMapper.mapToEntity(null));
+    public void mapToEntity_shouldThrowsException_whenRequestDtoIsNull() {
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseItemMapper.mapToEntity(null)
+        );
     }
 
     @Test
-    public void shouldMapRequestDtoToEntityWithDiscount() {
-        PurchaseItemCreateRequestDto dto = createPurchaseItemCreateRequestDto(
-                3, "100.00", "15.00"
-        );
-
+    public void mapToEntity_shouldReturnCorrectPurchaseItem_whenRequestDtoIsCorrect() {
+        PurchaseItemCreateRequestDto dto = createPurchaseItemCreateRequestDto(3, "100.00", "15.00");
         PurchaseItem result = purchaseItemMapper.mapToEntity(dto);
         assertEquals(dto.getProductId(), result.getProductId());
         assertEquals(dto.getQuantity(), result.getQuantity());
@@ -41,11 +42,8 @@ public class PurchaseItemMapperTest {
     }
 
     @Test
-    public void shouldMapRequestDtoToEntityWithoutDiscount() {
-        PurchaseItemCreateRequestDto dto = createPurchaseItemCreateRequestDto(
-                2, "50.00", "0.00"
-        );
-
+    public void mapToEntity_shouldReturnCorrectPurchaseItem_whenRequestDtoIsCorrectWithoutDiscount() {
+        PurchaseItemCreateRequestDto dto = createPurchaseItemCreateRequestDto(2, "50.00", "0.00");
         PurchaseItem result = purchaseItemMapper.mapToEntity(dto);
         assertEquals(dto.getProductId(), result.getProductId());
         assertEquals(dto.getQuantity(), result.getQuantity());
@@ -55,17 +53,23 @@ public class PurchaseItemMapperTest {
     }
 
     @Test
-    public void shouldMapNullRequestDtoListToNull() {
-        assertNull(purchaseItemMapper.mapToEntityList(null));
+    public void mapToEntityList_shouldThrowsException_whenRequestDtoListIsNull() {
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseItemMapper.mapToEntityList(null)
+        );
     }
 
     @Test
-    public void shouldMapEmptyRequestDtoListToEmptyList() {
-        assertEquals(0, purchaseItemMapper.mapToEntityList(List.of()).size());
+    public void mapToEntityList_shouldThrowsException_whenRequestDtoListIsEmpty() {
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseItemMapper.mapToEntityList(List.of())
+        );
     }
 
     @Test
-    public void shouldMapRequestDtoListToEntityList() {
+    public void mapToEntityList_shouldReturnCorrectPurchaseItemList_whenRequestDtoListIsCorrect() {
         PurchaseItemCreateRequestDto firstItemDto = createPurchaseItemCreateRequestDto(2, "100.00", "10.00");
         PurchaseItemCreateRequestDto secondItemDto = createPurchaseItemCreateRequestDto(3, "50.00", "5.00");
         List<PurchaseItemCreateRequestDto> itemDtoList = List.of(firstItemDto, secondItemDto);
@@ -89,16 +93,16 @@ public class PurchaseItemMapperTest {
     }
 
     @Test
-    public void shouldMapNullEntityToNull() {
-        assertNull(purchaseItemMapper.mapToResponseDto(null));
+    public void mapToResponseDto_shouldThrowsException_whenPurchaseItemIsNull() {
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseItemMapper.mapToResponseDto(null)
+        );
     }
 
     @Test
-    public void shouldMapEntityToResponseDtoWithDiscount() {
-        PurchaseItem item = createPurchaseItem(
-                2, "100.00", "10.00", "180.00"
-        );
-
+    public void mapToResponseDto_shouldReturnCorrectResponseDto_whenPurchaseItemIsCorrect() {
+        PurchaseItem item = createPurchaseItem(2, "100.00", "10.00", "180.00");
         PurchaseItemResponseDto result = purchaseItemMapper.mapToResponseDto(item);
         assertEquals(item.getProductId(), result.getProductId());
         assertEquals(item.getQuantity(), result.getQuantity());
@@ -108,11 +112,8 @@ public class PurchaseItemMapperTest {
     }
 
     @Test
-    public void shouldMapEntityToResponseDtoWithoutDiscount() {
-        PurchaseItem item = createPurchaseItem(
-                2, "100.00", "0.00", "200.00"
-        );
-
+    public void mapToResponseDto_shouldReturnCorrectResponseDto_whenPurchaseItemIsCorrectWithoutDiscount() {
+        PurchaseItem item = createPurchaseItem(2, "100.00", "0.00", "200.00");
         PurchaseItemResponseDto result = purchaseItemMapper.mapToResponseDto(item);
         assertEquals(item.getProductId(), result.getProductId());
         assertEquals(item.getQuantity(), result.getQuantity());
@@ -122,17 +123,23 @@ public class PurchaseItemMapperTest {
     }
 
     @Test
-    public void shouldMapNullEntityListToNull() {
-        assertNull(purchaseItemMapper.mapToResponseDtoList(null));
+    public void mapToResponseDtoList_shouldThrowsException_whenPurchaseItemListIsNull() {
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseItemMapper.mapToResponseDto(null)
+        );
     }
 
     @Test
-    public void shouldMapEmptyEntityListToEmptyList() {
-        assertEquals(0, purchaseItemMapper.mapToResponseDtoList(List.of()).size());
+    public void mapToResponseDtoList_shouldThrowsException_whenPurchaseItemListIsEmpty() {
+        assertThrows(
+                ConstraintViolationException.class,
+                () -> purchaseItemMapper.mapToResponseDtoList(List.of())
+        );
     }
 
     @Test
-    public void shouldMapEntityListToResponseDtoList() {
+    public void mapToResponseDtoList_shouldReturnCorrectResponseDtoList_whenPurchaseItemListIsCorrect() {
         PurchaseItem firstItem = createPurchaseItem(2, "100.00", "10.00", "180.00");
         PurchaseItem secondItem = createPurchaseItem(3, "50.00", "5.00", "135.00");
         List<PurchaseItem> itemList = List.of(firstItem, secondItem);
