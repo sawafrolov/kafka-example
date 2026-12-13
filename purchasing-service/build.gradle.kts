@@ -4,13 +4,21 @@ plugins {
     id("io.spring.dependency-management") version "1.1.7"
 }
 
-val mapstructVersion = providers.gradleProperty("mapstructVersion").get()
-val lombokMapstructBindingVersion = providers.gradleProperty("lombokMapstructBindingVersion").get()
-val testContainersVersion = providers.gradleProperty("testContainersVersion").get()
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
 
 repositories {
     mavenCentral()
 }
+
+val mapstructVersion = providers.gradleProperty("mapstructVersion").get()
+val lombokMapstructBindingVersion = providers.gradleProperty("lombokMapstructBindingVersion").get()
+val testContainersVersion = providers.gradleProperty("testContainersVersion").get()
 
 dependencies {
 

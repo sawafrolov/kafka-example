@@ -33,8 +33,8 @@ public class PurchaseController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<PurchaseResponseDto> findAllByCustomerId(@RequestParam UUID customerId) {
-        return purchaseService.findAllByCustomerId(customerId);
+    public List<PurchaseResponseDto> findAllPurchasesByCustomerId(@RequestParam UUID customerId) {
+        return purchaseService.findAllPurchasesByCustomerId(customerId);
     }
 
     @GetMapping("/{purchaseId}")

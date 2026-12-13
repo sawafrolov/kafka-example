@@ -65,7 +65,7 @@ public class PurchaseServiceImplTest {
         when(purchaseRepository.findAllPurchasesByCustomerId(customerId))
                 .thenReturn(List.of());
 
-        List<PurchaseResponseDto> result = purchaseService.findAllByCustomerId(customerId);
+        List<PurchaseResponseDto> result = purchaseService.findAllPurchasesByCustomerId(customerId);
         assertTrue(result.isEmpty());
         verify(purchaseMapper, never()).mapToResponseDto(any());
     }
@@ -90,7 +90,7 @@ public class PurchaseServiceImplTest {
         when(purchaseMapper.mapToResponseDto(purchase2))
                 .thenReturn(purchaseResponseDto2);
 
-        purchaseService.findAllByCustomerId(customerId);
+        purchaseService.findAllPurchasesByCustomerId(customerId);
         verify(purchaseRepository).findAllPurchasesByCustomerId(customerId);
         verify(purchaseMapper).mapToResponseDto(purchase1);
         verify(purchaseMapper).mapToResponseDto(purchase2);

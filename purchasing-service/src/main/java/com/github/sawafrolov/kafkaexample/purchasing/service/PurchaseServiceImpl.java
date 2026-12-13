@@ -31,7 +31,7 @@ public class PurchaseServiceImpl implements PurchaseService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<PurchaseResponseDto> findAllByCustomerId(UUID customerId) {
+    public List<PurchaseResponseDto> findAllPurchasesByCustomerId(UUID customerId) {
         return purchaseRepository
                 .findAllPurchasesByCustomerId(customerId)
                 .stream()

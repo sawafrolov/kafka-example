@@ -11,7 +11,7 @@ public interface PurchaseService {
 
     PurchaseResponseDto createPurchase(PurchaseCreateRequestDto orderCreateDto);
 
-    List<PurchaseResponseDto> findAllByCustomerId(UUID customerId);
+    List<PurchaseResponseDto> findAllPurchasesByCustomerId(UUID customerId);
 
     PurchaseResponseDto getPurchaseById(UUID purchaseId) throws EntityNotFoundException;
 }
