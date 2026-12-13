@@ -1,11 +1,12 @@
 plugins {
     id("java")
-    id("org.springframework.boot") version "4.1.1"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
 val mapstructVersion = providers.gradleProperty("mapstructVersion").get()
 val lombokMapstructBindingVersion = providers.gradleProperty("lombokMapstructBindingVersion").get()
+val testContainersVersion = providers.gradleProperty("testContainersVersion").get()
 
 repositories {
     mavenCentral()
@@ -40,6 +41,10 @@ dependencies {
 
     // Test
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
+    testImplementation("org.springframework.boot:spring-boot-testcontainers")
+    testImplementation("org.testcontainers:junit-jupiter:$testContainersVersion")
+    testImplementation("org.testcontainers:postgresql:$testContainersVersion")
 }
 
 tasks.test {

@@ -62,7 +62,7 @@ public class PurchaseServiceImplTest {
     @Test
     public void findAllByCustomerId_shouldReturnEmptyList_whenPurchasesNotFound() {
         UUID customerId = UUID.randomUUID();
-        when(purchaseRepository.findAllByCustomerId(customerId))
+        when(purchaseRepository.findAllPurchasesByCustomerId(customerId))
                 .thenReturn(List.of());
 
         List<PurchaseResponseDto> result = purchaseService.findAllByCustomerId(customerId);
@@ -78,7 +78,7 @@ public class PurchaseServiceImplTest {
         purchase1.setCustomerId(customerId);
         purchase2.setCustomerId(customerId);
         List<Purchase> purchases = List.of(purchase1, purchase2);
-        when(purchaseRepository.findAllByCustomerId(purchase1.getCustomerId()))
+        when(purchaseRepository.findAllPurchasesByCustomerId(customerId))
                 .thenReturn(purchases);
 
         PurchaseResponseDto purchaseResponseDto1 = createPurchaseResponseDtoWithMultipleItems();
@@ -91,7 +91,7 @@ public class PurchaseServiceImplTest {
                 .thenReturn(purchaseResponseDto2);
 
         purchaseService.findAllByCustomerId(customerId);
-        verify(purchaseRepository).findAllByCustomerId(customerId);
+        verify(purchaseRepository).findAllPurchasesByCustomerId(customerId);
         verify(purchaseMapper).mapToResponseDto(purchase1);
         verify(purchaseMapper).mapToResponseDto(purchase2);
     }

@@ -6,7 +6,7 @@ import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseIt
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.Purchase;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
-import jakarta.validation.ConstraintViolationException;
+import com.github.sawafrolov.kafkaexample.purchasing.exceptions.NullMethodParameterException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,7 +33,7 @@ public class PurchaseMapperTest {
     @Test
     public void mapToEntity_shouldThrowsException_whenRequestDtoIsNull() {
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseMapper.mapToEntity(null)
         );
     }
@@ -42,7 +42,7 @@ public class PurchaseMapperTest {
     public void mapToEntity_shouldThrowsException_whenRequestDtoCartIsEmpty() {
         PurchaseCreateRequestDto purchaseDto = createPurchaseCreateRequestDto(List.of(), "0.00", true);
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseMapper.mapToEntity(purchaseDto)
         );
     }
@@ -181,7 +181,7 @@ public class PurchaseMapperTest {
     @Test
     public void mapToResponseDto_shouldThrowsException_whenPurchaseIsNull() {
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseMapper.mapToResponseDto(null)
         );
     }
@@ -198,7 +198,7 @@ public class PurchaseMapperTest {
                 true);
 
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseMapper.mapToResponseDto(purchase)
         );
     }

@@ -3,7 +3,7 @@ package com.github.sawafrolov.kafkaexample.purchasing.mapper;
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemCreateRequestDto;
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
-import jakarta.validation.ConstraintViolationException;
+import com.github.sawafrolov.kafkaexample.purchasing.exceptions.NullMethodParameterException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,7 +25,7 @@ public class PurchaseItemMapperTest {
     @Test
     public void mapToEntity_shouldThrowsException_whenRequestDtoIsNull() {
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseItemMapper.mapToEntity(null)
         );
     }
@@ -55,7 +55,7 @@ public class PurchaseItemMapperTest {
     @Test
     public void mapToEntityList_shouldThrowsException_whenRequestDtoListIsNull() {
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseItemMapper.mapToEntityList(null)
         );
     }
@@ -63,7 +63,7 @@ public class PurchaseItemMapperTest {
     @Test
     public void mapToEntityList_shouldThrowsException_whenRequestDtoListIsEmpty() {
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseItemMapper.mapToEntityList(List.of())
         );
     }
@@ -95,7 +95,7 @@ public class PurchaseItemMapperTest {
     @Test
     public void mapToResponseDto_shouldThrowsException_whenPurchaseItemIsNull() {
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseItemMapper.mapToResponseDto(null)
         );
     }
@@ -125,7 +125,7 @@ public class PurchaseItemMapperTest {
     @Test
     public void mapToResponseDtoList_shouldThrowsException_whenPurchaseItemListIsNull() {
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseItemMapper.mapToResponseDto(null)
         );
     }
@@ -133,7 +133,7 @@ public class PurchaseItemMapperTest {
     @Test
     public void mapToResponseDtoList_shouldThrowsException_whenPurchaseItemListIsEmpty() {
         assertThrows(
-                ConstraintViolationException.class,
+                NullMethodParameterException.class,
                 () -> purchaseItemMapper.mapToResponseDtoList(List.of())
         );
     }
