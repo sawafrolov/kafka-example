@@ -4,11 +4,13 @@ import com.github.sawafrolov.kafkaexample.purchasing.dto.purchase.PurchaseCreate
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchase.PurchaseResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.Purchase;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
-import com.github.sawafrolov.kafkaexample.purchasing.exceptions.NullMethodParameterException;
+import com.github.sawafrolov.kafkaexample.purchasing.exception.EmptyPurchaseCartException;
+import com.github.sawafrolov.kafkaexample.purchasing.exception.NullMethodParameterException;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import org.springframework.util.CollectionUtils;
 
 import java.math.BigDecimal;
 
@@ -31,6 +33,9 @@ public interface PurchaseMapper {
     default Purchase mapToEntity(PurchaseCreateRequestDto dto) {
         if (dto == null) {
             throw new NullMethodParameterException("PurchaseMapper", "mapToEntity", "dto");
+        }
+        if (CollectionUtils.isEmpty(dto.getCart())) {
+            throw new EmptyPurchaseCartException();
         }
         return mapToEntityInternal(dto);
     }

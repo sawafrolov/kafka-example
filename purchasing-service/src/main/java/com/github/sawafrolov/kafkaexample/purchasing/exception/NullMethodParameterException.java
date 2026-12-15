@@ -1,4 +1,4 @@
-package com.github.sawafrolov.kafkaexample.purchasing.exceptions;
+package com.github.sawafrolov.kafkaexample.purchasing.exception;
 
 public class NullMethodParameterException extends RuntimeException {
 

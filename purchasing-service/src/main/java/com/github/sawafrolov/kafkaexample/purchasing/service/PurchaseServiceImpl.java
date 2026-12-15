@@ -23,8 +23,8 @@ public class PurchaseServiceImpl implements PurchaseService {
 
     @Override
     @Transactional
-    public PurchaseResponseDto createPurchase(PurchaseCreateRequestDto orderCreateDto) {
-        Purchase purchase = purchaseMapper.mapToEntity(orderCreateDto);
+    public PurchaseResponseDto createPurchase(PurchaseCreateRequestDto purchaseCreateDto) {
+        Purchase purchase = purchaseMapper.mapToEntity(purchaseCreateDto);
         Purchase result = purchaseRepository.save(purchase);
         return purchaseMapper.mapToResponseDto(result);
     }
