@@ -1,7 +1,7 @@
 package com.github.sawafrolov.kafkaexample.purchasing.repository;
 
 import com.github.sawafrolov.kafkaexample.purchasing.entity.Purchase;
-import com.github.sawafrolov.kafkaexample.purchasing.exceptions.NullMethodParameterException;
+import com.github.sawafrolov.kafkaexample.purchasing.exception.NullMethodParameterException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -6,7 +6,9 @@ import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseIt
 import com.github.sawafrolov.kafkaexample.purchasing.dto.purchaseitem.PurchaseItemResponseDto;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.Purchase;
 import com.github.sawafrolov.kafkaexample.purchasing.entity.PurchaseItem;
-import com.github.sawafrolov.kafkaexample.purchasing.exceptions.NullMethodParameterException;
+import com.github.sawafrolov.kafkaexample.purchasing.exception.EmptyMethodParameterException;
+import com.github.sawafrolov.kafkaexample.purchasing.exception.EmptyPurchaseCartException;
+import com.github.sawafrolov.kafkaexample.purchasing.exception.NullMethodParameterException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -42,7 +44,7 @@ public class PurchaseMapperTest {
     public void mapToEntity_shouldThrowsException_whenRequestDtoCartIsEmpty() {
         PurchaseCreateRequestDto purchaseDto = createPurchaseCreateRequestDto(List.of(), "0.00", true);
         assertThrows(
-                NullMethodParameterException.class,
+                EmptyPurchaseCartException.class,
                 () -> purchaseMapper.mapToEntity(purchaseDto)
         );
     }
@@ -198,7 +200,7 @@ public class PurchaseMapperTest {
                 true);
 
         assertThrows(
-                NullMethodParameterException.class,
+                EmptyMethodParameterException.class,
                 () -> purchaseMapper.mapToResponseDto(purchase)
         );
     }
