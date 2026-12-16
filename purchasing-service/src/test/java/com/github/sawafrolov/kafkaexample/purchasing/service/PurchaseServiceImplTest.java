@@ -42,16 +42,19 @@ public class PurchaseServiceImplTest {
     public void createPurchase_shouldSavePurchaseAndReturnPurchaseResponseDto() {
         PurchaseCreateRequestDto purchaseDto = createPurchaseCreateRequestDtoWithMultipleItems();
         Purchase purchase = createPurchaseWithMultipleItems();
-        when(purchaseMapper.mapToEntity(purchaseDto)).thenReturn(purchase);
+        when(purchaseMapper.mapToEntity(purchaseDto))
+                .thenReturn(purchase);
 
         UUID purchaseId = UUID.randomUUID();
         Purchase savedPurchase = createPurchaseWithMultipleItems();
         savedPurchase.setId(purchaseId);
-        when(purchaseRepository.save(purchase)).thenReturn(savedPurchase);
+        when(purchaseRepository.save(purchase))
+                .thenReturn(savedPurchase);
 
         PurchaseResponseDto purchaseResponseDto = createPurchaseResponseDtoWithMultipleItems();
         purchaseResponseDto.setId(purchaseId);
-        when(purchaseMapper.mapToResponseDto(savedPurchase)).thenReturn(purchaseResponseDto);
+        when(purchaseMapper.mapToResponseDto(savedPurchase))
+                .thenReturn(purchaseResponseDto);
 
         purchaseService.createPurchase(purchaseDto);
         verify(purchaseMapper).mapToEntity(purchaseDto);
@@ -77,6 +80,7 @@ public class PurchaseServiceImplTest {
         Purchase purchase2 = createPurchaseWithMultipleItems();
         purchase1.setCustomerId(customerId);
         purchase2.setCustomerId(customerId);
+
         List<Purchase> purchases = List.of(purchase1, purchase2);
         when(purchaseRepository.findAllPurchasesByCustomerId(customerId))
                 .thenReturn(purchases);

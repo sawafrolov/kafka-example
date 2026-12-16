@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
+import static com.github.sawafrolov.kafkaexample.purchasing.util.AssertionUtil.assertEqualsForLocalDateTime;
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchase;
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseCreateRequestDto;
 import static com.github.sawafrolov.kafkaexample.purchasing.util.CreationUtil.createPurchaseItem;
@@ -59,7 +60,7 @@ public class PurchaseMapperTest {
         assertNotNull(result.getCustomerId());
         assertEquals(purchaseDto.getCustomerId(), result.getCustomerId());
         assertEquals(purchaseDto.getShopId(), result.getShopId());
-        assertEquals(purchaseDto.getDateTime(), result.getDateTime());
+        assertEqualsForLocalDateTime(purchaseDto.getDateTime(), result.getDateTime());
         assertEquals(purchaseDto.getDiscount(), result.getDiscount());
         assertEquals(1, result.getCart().size());
 
@@ -87,7 +88,7 @@ public class PurchaseMapperTest {
         assertNotNull(result.getCustomerId());
         assertEquals(purchaseDto.getCustomerId(), result.getCustomerId());
         assertEquals(purchaseDto.getShopId(), result.getShopId());
-        assertEquals(purchaseDto.getDateTime(), result.getDateTime());
+        assertEqualsForLocalDateTime(purchaseDto.getDateTime(), result.getDateTime());
         assertEquals(purchaseDto.getDiscount(), result.getDiscount());
         assertEquals(2, result.getCart().size());
 
@@ -121,7 +122,7 @@ public class PurchaseMapperTest {
         assertNull(result.getId());
         assertNull(result.getCustomerId());
         assertEquals(dto.getShopId(), result.getShopId());
-        assertEquals(dto.getDateTime(), result.getDateTime());
+        assertEqualsForLocalDateTime(dto.getDateTime(), result.getDateTime());
         assertEquals(dto.getDiscount(), result.getDiscount());
         assertEquals(2, result.getCart().size());
 
@@ -156,7 +157,7 @@ public class PurchaseMapperTest {
         assertNotNull(result.getCustomerId());
         assertEquals(purchaseDto.getCustomerId(), result.getCustomerId());
         assertEquals(purchaseDto.getShopId(), result.getShopId());
-        assertEquals(purchaseDto.getDateTime(), result.getDateTime());
+        assertEqualsForLocalDateTime(purchaseDto.getDateTime(), result.getDateTime());
         assertEquals(purchaseDto.getDiscount(), result.getDiscount());
         assertEquals(2, result.getCart().size());
 
@@ -223,7 +224,7 @@ public class PurchaseMapperTest {
         assertEquals(purchase.getId(), result.getId());
         assertEquals(purchase.getCustomerId(), result.getCustomerId());
         assertEquals(purchase.getShopId(), result.getShopId());
-        assertEquals(purchase.getDateTime(), result.getDateTime());
+        assertEqualsForLocalDateTime(purchase.getDateTime(), result.getDateTime());
         assertEquals(purchase.getDiscount(), result.getDiscount());
         assertEquals(1, result.getCart().size());
 
@@ -259,7 +260,7 @@ public class PurchaseMapperTest {
         assertEquals(purchase.getId(), result.getId());
         assertEquals(purchase.getCustomerId(), result.getCustomerId());
         assertEquals(purchase.getShopId(), result.getShopId());
-        assertEquals(purchase.getDateTime(), result.getDateTime());
+        assertEqualsForLocalDateTime(purchase.getDateTime(), result.getDateTime());
         assertEquals(purchase.getDiscount(), result.getDiscount());
         assertEquals(2, result.getCart().size());
 
@@ -302,7 +303,7 @@ public class PurchaseMapperTest {
         assertNull(purchase.getCustomerId());
         assertEquals(purchase.getId(), result.getId());
         assertEquals(purchase.getShopId(), result.getShopId());
-        assertEquals(purchase.getDateTime(), result.getDateTime());
+        assertEqualsForLocalDateTime(purchase.getDateTime(), result.getDateTime());
         assertEquals(purchase.getDiscount(), result.getDiscount());
         assertEquals(2, result.getCart().size());
 
@@ -345,7 +346,7 @@ public class PurchaseMapperTest {
         assertEquals(purchase.getId(), result.getId());
         assertEquals(purchase.getCustomerId(), result.getCustomerId());
         assertEquals(purchase.getShopId(), result.getShopId());
-        assertEquals(purchase.getDateTime(), result.getDateTime());
+        assertEqualsForLocalDateTime(purchase.getDateTime(), result.getDateTime());
         assertEquals(purchase.getDiscount(), result.getDiscount());
         assertEquals(2, result.getCart().size());
 

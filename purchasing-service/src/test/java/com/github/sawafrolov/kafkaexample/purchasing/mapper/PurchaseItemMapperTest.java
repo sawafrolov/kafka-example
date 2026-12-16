@@ -127,7 +127,7 @@ public class PurchaseItemMapperTest {
     public void mapToResponseDtoList_shouldThrowsException_whenPurchaseItemListIsNull() {
         assertThrows(
                 NullMethodParameterException.class,
-                () -> purchaseItemMapper.mapToResponseDto(null)
+                () -> purchaseItemMapper.mapToResponseDtoList(null)
         );
     }
 
