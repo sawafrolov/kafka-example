@@ -2,6 +2,7 @@ package com.github.sawafrolov.kafkaexample.purchasing.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
@@ -25,8 +26,8 @@ import java.util.UUID;
 public class PurchaseItem {
 
     @Id
-    @ManyToOne
-    @JoinColumn(name = "purchase_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "purchase_id", nullable = false)
     private Purchase purchase;
 
     @Id

@@ -3,6 +3,7 @@ package com.github.sawafrolov.kafkaexample.purchasing.entity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -43,8 +44,8 @@ public class Purchase {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     private LocalDateTime dateTime;
 
-    @OneToMany(mappedBy = "purchase", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<PurchaseItem> cart = new ArrayList<>();
+    @OneToMany(mappedBy = "purchase", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    private List<PurchaseItem> cart;
 
     @Column(name = "cart_price", nullable = false)
     private BigDecimal cartPrice;
@@ -76,11 +77,16 @@ public class Purchase {
         this.customerId = customerId;
         this.shopId = shopId;
         this.dateTime = dateTime;
-        this.cart = List.copyOf(cart);
         this.cartPrice = cartPrice;
         this.cartDiscount = cartDiscount;
         this.discount = discount;
         this.totalDiscount = totalDiscount;
         this.totalPrice = totalPrice;
+
+        this.cart = new ArrayList<>();
+        cart.forEach(item -> {
+            item.setPurchase(this);
+            this.cart.add(item);
+        });
     }
 }
